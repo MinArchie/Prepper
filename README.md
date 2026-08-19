@@ -13,9 +13,24 @@ question wording, the reusable template, the traps), 35 worked problems, and a
 WebAssembly, so `collections`, `heapq`, `itertools` and the rest all work. Each
 problem has a test suite you can run against your own attempt.
 
+**Core** — the theory subjects, ordered by return per minute rather than by
+syllabus: Python internals (GIL, threading vs multiprocessing, mutability
+traps), system design basics, OOP/SOLID + design patterns, DBMS & SQL, GenAI &
+ML, operating systems, networking. Each has collapsible notes plus rapid-fire
+flashcards with shuffle and a redo-the-ones-you-missed pass.
+
+The DBMS topic has a **live SQLite database** — also via Pyodide — seeded so
+that `RANK` and `DENSE_RANK` visibly disagree, one employee has no department,
+one department has no employees, and the CEO has no manager. You run the
+second-highest-salary query rather than reading it.
+
 **Projects** — one entry per resume project. Markdown notes with `mermaid`
 diagrams, your own question-and-answer cards with a drill mode, and an optional
 pull of `README.md` / `system_design.md` straight from a public GitHub repo.
+
+The **Narrative set** button loads the nine questions every project gets asked
+— walk me through it, why this approach, hardest bug, what your metric actually
+means, what you'd rebuild — each as a fill-in scaffold rather than a blank box.
 
 **Behavioural** — 12 common questions with what each is actually testing and how
 to structure an answer, plus space to write and keep your own.
@@ -94,7 +109,9 @@ backup** occasionally.
 | `npm run build` | Typecheck and build to `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run icons` | Regenerate app icons from the SVG in `scripts/make-icons.mjs` |
-| `npm run verify` | Run every problem's solution against its tests in real Python |
+| `npm run verify` | Both checks below |
+| `npm run verify:dsa` | Run every problem's solution against its tests in real Python |
+| `npm run verify:sql` | Run every SQL playground example against real sqlite3 |
 
 `npm run verify` needs `python` on your PATH. Run it after touching anything in
 `src/data/` — it catches the worst failure mode in the app, which is a broken
@@ -114,6 +131,16 @@ Then `npm run verify` to confirm the reference solution passes.
 
 Patterns live in `src/data/patterns.ts`, behavioural questions in
 `src/data/behavioural.ts`.
+
+## Adding your own Core topics
+
+`src/data/core/` — one file per subject, registered in `index.ts`. A topic is
+`sections` (markdown, mermaid supported) plus `rapidFire` (question/answer
+pairs for the drill). `priority` controls the cram order on the Core home
+screen; `estMinutes` feeds the "time left" estimate.
+
+To add a SQL playground to a topic, set `sqlPlayground: true`. The schema and
+example queries live in `src/lib/python/sql.ts`.
 
 ## How it's put together
 

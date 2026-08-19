@@ -9,7 +9,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "icons": "node scripts/make-icons.mjs",
-    "verify": "node scripts/verify-problems.mjs"
+    "verify": "npm run verify:dsa && npm run verify:sql",
+    "verify:dsa": "node scripts/verify-problems.mjs",
+    "verify:sql": "node scripts/verify-sql.mjs"
   },
   "dependencies": {
     "dompurify": "^3.1.7",
