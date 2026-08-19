@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dev-dist/
+public/icons/
+public/favicon.svg
+*.local
+.DS_Store
+.vscode/
